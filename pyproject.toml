@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plexcode"
+dynamic = ["version"]
+description = "Plex Code — a terminal coding agent powered by Perplexity Sonar"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Plex Code contributors" }]
+keywords = ["cli", "coding-agent", "perplexity", "sonar", "plex"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development",
+]
+dependencies = [
+    "typer>=0.12,<0.16",
+    "rich>=13.7,<14",
+    "httpx>=0.26,<0.29",
+    "pydantic>=2.5,<3",
+    "prompt_toolkit>=3.0.36,<3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4,<9"]
+
+[project.scripts]
+plex = "plexcode.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/bzstable/plex-code"
+Repository = "https://github.com/bzstable/plex-code"
+
+[tool.setuptools.dynamic]
+version = { attr = "plexcode.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["plexcode*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
