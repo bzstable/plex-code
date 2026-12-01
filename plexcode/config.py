@@ -110,8 +110,10 @@ class ConfigStore:
     def save(self, settings: Settings) -> None:
         self.directory.mkdir(parents=True, exist_ok=True)
         payload = settings.model_dump()
+        # Path.write_text(newline=...) is Python 3.10+. Write bytes so the file
+        # stays LF on 3.9 and on Windows.
         text = json.dumps(payload, indent=2) + "\n"
-        self.path.write_text(text, encoding="utf-8", newline="\n")
+        self.path.write_bytes(text.encode("utf-8"))
         if os.name != "nt":
             os.chmod(self.path, 0o600)
 

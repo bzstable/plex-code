@@ -194,7 +194,7 @@ pytest
 
 The tests do not call the network. The Sonar client is exercised with a fake HTTP transport. Git tests use a temporary repository and skip themselves if `git` is not installed.
 
-GitHub Actions runs the suite on Ubuntu, macOS, and Windows, on Python 3.9 and 3.12.
+GitHub Actions runs the suite on Ubuntu, macOS, and Windows, on Python 3.9 and 3.12. The 3.9 Ubuntu job uses `ubuntu-24.04`, because current `ubuntu-latest` no longer publishes that interpreter.
 
 ## Scope
 
