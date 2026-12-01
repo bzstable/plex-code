@@ -194,7 +194,7 @@ pytest
 
 The tests do not call the network. The Sonar client is exercised with a fake HTTP transport. Git tests use a temporary repository and skip themselves if `git` is not installed.
 
-GitHub Actions runs the suite on Ubuntu, macOS, and Windows, on Python 3.9 and 3.12. The 3.9 Ubuntu job uses `ubuntu-24.04`, because current `ubuntu-latest` no longer publishes that interpreter.
+GitHub Actions runs the suite on Ubuntu, macOS, and Windows, on Python 3.9 and 3.12. Ubuntu 3.9 uses `ubuntu-24.04`, because current `ubuntu-latest` no longer publishes that interpreter. macOS uses `macos-15-intel`: `macos-latest` is the arm64 pool, and a job that never acquires one of those runners is cancelled after about 15 minutes. Pull requests run the workflow once. Pushes run it only on `main`, so a commit on an open pull request does not also start a second `push` run.
 
 ## Scope
 

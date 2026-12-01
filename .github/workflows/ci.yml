@@ -1,7 +1,11 @@
 name: CI
 
+# A push to a branch that already has a pull request fires both `push` and
+# `pull_request`, which started two full matrices per commit. Limit `push`
+# to main so a pull-request commit starts one run.
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:
@@ -17,9 +21,12 @@ jobs:
             python-version: "3.9"
           - os: ubuntu-latest
             python-version: "3.12"
-          - os: macos-latest
+          # macos-latest is the macOS 26 arm64 pool. Under capacity pressure
+          # those jobs are cancelled after about 15 minutes with no runner
+          # and no steps. macos-15-intel is a separate standard pool.
+          - os: macos-15-intel
             python-version: "3.9"
-          - os: macos-latest
+          - os: macos-15-intel
             python-version: "3.12"
           - os: windows-latest
             python-version: "3.9"
